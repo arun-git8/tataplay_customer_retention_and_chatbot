@@ -1,0 +1,52 @@
+import numpy as np
+import pandas as pd
+import matplotlib as plot
+
+df_subscribers = pd.read_csv("/workspaces/tataplay_customer_retention_and_chatbot/data/raw/subscribers.csv")
+df_recharges = pd.read_csv("/workspaces/tataplay_customer_retention_and_chatbot/data/raw/recharges.csv")
+print("************************************AUDIT RAW TABLES***********************************")
+
+print("***************************AUDIT SUBSCRIBERS RAW TABLE******************************")
+
+print("Dimensions of subscribers file:")
+print(df_subscribers.shape)
+print("Datatypes of coulmns in subscribers file:")
+print(df_subscribers.dtypes)
+print("Subscribers data:missing values count per coulmn:")
+print(df_subscribers.isnull().sum())
+print("Subscribers data:missing values count per coulmn percentage:")
+print((df_subscribers.isnull().mean()*100).round(2))
+print("Subscribers data:no of rows:")
+print(len(df_subscribers))
+print("Subscribers data:no of duplicate rows:")
+print(df_subscribers.duplicated().sum())
+print("Subscribers data:no of distinct subscriber ids:")
+print(df_subscribers[subscriber_id].nunique().sum())
+print("Subscribers data:age coulmn blank:")
+print(df_subscribers["age"].isnull().sum())
+print("Subscribers data:value count for age range 10 to 100:")
+print(df_subscribers["age"].between(10,100).sum())
+
+
+print("Statistics of subscribers data:")
+print(df_subscribers.describe())
+
+print("***************************AUDIT RECHARGES RAW TABLE******************************")
+
+print("************************************CLEAN SUBSCRIBERS***********************************")
+
+print("Drop coulmns closure_request_logged and next_cycle_recharge_inr subscribers file:")
+df_subscribers = df_subscribers.drop(columns=["closure_request_logged","next_cycle_recharge_inr"])
+print(df_subscribers)
+duplicates = df_subscribers[df_subscribers.duplicated()]
+print(duplicates)
+print("Cleaned Duplicate data subscribers file:")
+df_subscribers = df_subscribers.drop_duplicates()
+print(df_subscribers)
+
+
+
+
+
+
+print("************************************CLEAN RECHARGES***********************************")

@@ -1,0 +1,6 @@
+# Ignore Python bytecode
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+/workspaces/tataplay_customer_retention_and_chatbot/env
