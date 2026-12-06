@@ -188,6 +188,13 @@ print(df_recharges)
 print(df_recharges["recharge_date"])
 df_recharges['recharge_date'] = pd.to_datetime(df_recharges['recharge_date'], format='%Y-%m-%d')
 print(df_recharges["recharge_date"])
+print("rebuild amounts count:")
+print(df_recharges["monthly_recharge_inr"].value_counts().sum())
+print("recharge status value counts:")
+print(df_recharges["status"].value_counts())
+print("Total sucessfull recharge amount:")
+print(df_recharges.loc[df_recharges['status'] == 'success','monthly_recharge_inr'].sum())
+
 
 print(df_recharges)
 
