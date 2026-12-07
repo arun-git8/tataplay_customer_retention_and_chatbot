@@ -33,12 +33,14 @@ write_clean_tables_to_sql_db.py - write cleaneed tables to data/tataplay.db(Part
 run_sql_queries.py - to run sql queris Q1 to Q4 (Part A)
 model_build_featues.py - selected featues for model build and stored in data/processed/modeling_features.csv (Part B)
 train_test_split.py - splitted cleaned data for training and test and stored in data/splits/ and test_scores.csv in outputs/ (Part B)
+tune_threshold.py - tune with cross validation and alert threshold (Part B)
 train_models.py - trained all 3 selected models and stored results in models/ (Part B)
 test_evaluation.py - prints best model out of 3 models based on evaluation metrics and stores churn_model.joblib to outputs (Part B)
-policy_arg_helper.py - policy handler
-llm_client - llm built 
-tata_copiolt_support.py - copiolt support 
-ticket_solver.py - ticket organizer
+revenue_risk.py - calculate revenue at risk and stores the priority data to data/processed/ (Part C)
+policy_arg_helper.py - policy handler (Part D)
+llm_client - llm client based on open ai model (Part D)
+tata_copiolt_support.py - copiolt support (Part D) 
+ticket_solver.py - ticket organizer (Part D)
 requirements.txt - Python packages required for the project.
 
 
