@@ -40,37 +40,16 @@ print(f"Train rows: {len(X_train)} | churn rate: {y_train.mean():.4f}")
 print(f"Val rows:   {len(X_val)} | churn rate: {y_val.mean():.4f}")
 print(f"Test rows:  {len(X_test)} | churn rate: {y_test.mean():.4f}")
 
-def load_data():
-    df_test_scores =
-    summary = (
-        past_rech.groupby("subscriber_id", as_index=False)
-        .agg(
-            pre_cutoff_recharges_count=("recharge_id", "count"),
-            pre_cutoff_success_count=("is_success", "sum"),
-            pre_cutoff_failed_count=("is_failed", "sum"),
-            pre_cutoff_success_amount_inr=("success_amt", "sum"),
-        )
-    )
-
-    df = df_test_scores.merge(summary, on="subscriber_id", how="left")
-    for col in [
-        "churn_probability",
-        "churn",
-    ]:
-
-    return df
-
 print("Test scores for subscribers as per test subscriber_id: ")
     show_cols = [
         "subscriber_id",
-        "segment",
-        "plan_id",
-        "p_churn",
-        "pred_next_spend_inr",
-        "expected_revenue_at_risk_inr",
-        "churn_alert_020",
+        "churn_probability"
+        "churned",
     ]
     print(test_scores[show_cols])
+
+test_scores["subscriber_id","churned"] = y_test["subscriber_id","churned"]
+test_scores['churn_pobability'] = test_scores['churned'].apply(lambda x: (x / test_scores['churned'].sum()) * 100, axis=1)
 
     test_scores.to_csv(OUT_CSV, index=False)
     print(f"\nSaved file to: {OUT_CSV}")
