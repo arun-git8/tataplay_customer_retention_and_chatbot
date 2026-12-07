@@ -5,6 +5,8 @@ from sklearn.model_selection import train_test_split
 # 1. Load prepared feature dataset
 df = pd.read_csv("data/processed/modeling_features.csv")
 
+OUT_CSV = os.path.join("outputs", "test_scores.csv")
+
 target_col = "churned"
 X = df.drop(columns=[target_col])
 y = df[target_col].astype(int)
