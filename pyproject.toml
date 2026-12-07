@@ -1,0 +1,17 @@
+[project]
+name = "tataplay-customer-retention-and-chatbot"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "arun-git8", email = "elite.somineni@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = []
+
+[project.scripts]
+tataplay-customer-retention-and-chatbot = "tataplay_customer_retention_and_chatbot:main"
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"

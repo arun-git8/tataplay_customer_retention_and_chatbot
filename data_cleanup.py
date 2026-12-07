@@ -1,5 +1,6 @@
 import numpy as np
 import pandas as pd
+import os
 import pandas.compat as pdcompat
 from io import StringIO
 import matplotlib as plot
@@ -16,9 +17,16 @@ from sklearn.linear_model import Lasso
 from sklearn.linear_model import LogisticRegression
 from sklearn.preprocessing import LabelEncoder
 
-df_subscribers = pd.read_csv("/workspaces/tataplay_customer_retention_and_chatbot/data/raw/subscribers.csv")
-df_recharges = pd.read_csv("/workspaces/tataplay_customer_retention_and_chatbot/data/raw/recharges.csv")
-df_plans = pd.read_csv("/workspaces/tataplay_customer_retention_and_chatbot/data/raw/plans.csv")
+if os.path.exists("data/raw/subscribers.csv"):
+    raw_subscribers_data = "data/raw/subscribers.csv"
+if os.path.exists("data/raw/recharges.csv"):
+    raw_recharges_data = "data/raw/recharges.csv"
+if os.path.exists("data/raw/plans.csv"):
+    raw_plans_data = "data/raw/plans.csv"
+
+df_subscribers = pd.read_csv(raw_subscribers_data)
+df_recharges = pd.read_csv(raw_recharges_data)
+df_plans = pd.read_csv(raw_plans_data)
 
 print("************************************AUDIT RAW TABLES***********************************")
 
@@ -156,12 +164,9 @@ churned_customers_per = df_subscribers["churned"].value_counts(normalize=True).m
 print("churned_cusomers percentage:")
 print(churned_customers_per[1])
 
-print("Dropping 2 coulmns that are not used from subscribers:")
-print("Drop coulmns closure_request_logged and next_cycle_recharge_inr subscribers file:")
-df_subscribers = df_subscribers.drop(columns=["closure_request_logged","next_cycle_recharge_inr"])
-print(df_subscribers)
-
-
+print("************************SAVE CLEANED TO data/clean/*************************")
+os.makedirs("data/clean", exist_ok=True)
+df_subscribers.to_csv("data/clean/subscribers.csv", index=False)
 
 
 print("************************************CLEAN RECHARGES***********************************")
@@ -177,27 +182,35 @@ print(len(df_recharges))
 df_recharges['status'] = df_recharges['status'].str.lower()
 print(df_recharges['status'])
 
-df_recharges["amount_inr"] = df_recharges["amount_inr"].replace("INR ","")
-print(df_recharges["amount_inr"])
-df_recharges["amount_inr"]= pd.to_numeric(df_recharges["amount_inr"],errors='coerce')
-print(df_recharges["amount_inr"])
-df_recharges["amount_inr"] = df_recharges["amount_inr"].astype('Int64')
-print(df_recharges["amount_inr"])
-df_recharges=df_recharges.rename(columns={"amount_inr":"monthly_recharge_inr"})
-print(df_recharges)
+print("Clean amount_inr: keep valid numbers, and rebuild non-numeric values from monthly_recharge_inr:")
+numeric_amount = pd.to_numeric(df_recharges["amount_inr"], errors="coerce")
+bad_amount_mask = numeric_amount.isna()
+print("Rebuilt non-numeric amounts:", int(bad_amount_mask.sum()))
+
+subscribers_df = pd.read_csv("data/clean/subscribers.csv")
+
+sub_monthly_map = subscribers_df.set_index("subscriber_id")["monthly_recharge_inr"]
+df_recharges["amount_inr"] = numeric_amount.fillna(df_recharges["subscriber_id"].map(sub_monthly_map))
+
+print("Parse recharge_date to date:")
+df_recharges["recharge_date"] = pd.to_datetime(df_recharges["recharge_date"]).dt.strftime("%Y-%m-%d")
 print(df_recharges["recharge_date"])
-df_recharges['recharge_date'] = pd.to_datetime(df_recharges['recharge_date'], format='%Y-%m-%d')
-print(df_recharges["recharge_date"])
-print("rebuild amounts count:")
-print(df_recharges["monthly_recharge_inr"].value_counts().sum())
-print("recharge status value counts:")
+
+print("*********************SUMMARY RECHARGES DATA***************************************")
+
+success_total = df_recharges.loc[df_recharges["status"] == "success", "amount_inr"].sum()
+print("Clean recharges rows:")
+print(len(df_recharges))
+print("Status counts:")
 print(df_recharges["status"].value_counts())
-print("Total sucessfull recharge amount:")
-print(df_recharges.loc[df_recharges['status'] == 'success','monthly_recharge_inr'].sum())
-
-
-print(df_recharges)
+print("Total success amount_inr:")
+print(int(round(success_total)))
 
 print("************************************CLEAN PLANS***********************************")
 
 print(df_plans)
+
+
+print("************************SAVE CLEANED FILES TO data/clean/*************************")
+df_recharges.to_csv("data/clean/recharges.csv", index=False)
+df_plans.to_csv("data/clean/plans.csv", index=False)

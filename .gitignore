@@ -4,3 +4,4 @@ __pycache__/
 *.pyo
 *.pyd
 /workspaces/tataplay_customer_retention_and_chatbot/env
+/workspaces/tataplay_customer_retention_and_chatbot/pyproject.toml

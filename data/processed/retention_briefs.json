@@ -1,0 +1,92 @@
+[
+  {
+    "subscriber_id": "TP00915",
+    "segment": 2,
+    "risk_tier": "HIGH",
+    "p_churn": 0.9424,
+    "expected_revenue_at_risk_inr": 1228.28,
+    "matched_policies": [
+      "POL-02-REPEAT-SUPPORT-CARE: Subscribers with 4+ support calls in 90 days or failed pre-cutoff recharges get billing clarity and help setting up UPI or Auto-Renew.",
+      "POL-04-COST-GUARDRAIL: Missed churn costs INR 1,200 vs. INR 300 false alarm; keep outreach focused on top revenue at risk to save effort and cost."
+    ],
+    "recommended_action": "Reach out to TP00915 (INR 1228.28 at risk): address support/closure needs and review plan P06 vs 39.5 weekly watch hrs. Note: Targeted outreach recommended based on churn risk, recent support calls, and watch hours.",
+    "agent_talking_points": [
+      "Churn risk is 94.2% (alert threshold 20%); predicted next spend is INR 1303.37.",
+      "90-day support calls: 6; closure request logged: Yes.",
+      "Primary policy: POL-02-REPEAT-SUPPORT-CARE: Subscribers with 4+ support calls in 90 days or failed pre-cutoff recharges get billing clarity and help setting up UPI or Auto-Renew."
+    ],
+    "escalation_required": true
+  },
+  {
+    "subscriber_id": "TP00770",
+    "segment": 2,
+    "risk_tier": "HIGH",
+    "p_churn": 0.9579,
+    "expected_revenue_at_risk_inr": 1160.86,
+    "matched_policies": [
+      "POL-02-REPEAT-SUPPORT-CARE: Subscribers with 4+ support calls in 90 days or failed pre-cutoff recharges get billing clarity and help setting up UPI or Auto-Renew.",
+      "POL-04-COST-GUARDRAIL: Missed churn costs INR 1,200 vs. INR 300 false alarm; keep outreach focused on top revenue at risk to save effort and cost."
+    ],
+    "recommended_action": "Reach out to TP00770 (INR 1160.86 at risk): address support/closure needs and review plan P06 vs 31.5 weekly watch hrs. Note: Targeted outreach recommended based on churn risk, recent support calls, and watch hours.",
+    "agent_talking_points": [
+      "Churn risk is 95.8% (alert threshold 20%); predicted next spend is INR 1211.88.",
+      "90-day support calls: 6; closure request logged: Yes.",
+      "Primary policy: POL-02-REPEAT-SUPPORT-CARE: Subscribers with 4+ support calls in 90 days or failed pre-cutoff recharges get billing clarity and help setting up UPI or Auto-Renew."
+    ],
+    "escalation_required": true
+  },
+  {
+    "subscriber_id": "TP00198",
+    "segment": 2,
+    "risk_tier": "HIGH",
+    "p_churn": 0.8769,
+    "expected_revenue_at_risk_inr": 1121.84,
+    "matched_policies": [
+      "POL-02-REPEAT-SUPPORT-CARE: Subscribers with 4+ support calls in 90 days or failed pre-cutoff recharges get billing clarity and help setting up UPI or Auto-Renew.",
+      "POL-04-COST-GUARDRAIL: Missed churn costs INR 1,200 vs. INR 300 false alarm; keep outreach focused on top revenue at risk to save effort and cost."
+    ],
+    "recommended_action": "Reach out to TP00198 (INR 1121.84 at risk): address support/closure needs and review plan P06 vs 38.0 weekly watch hrs. Note: Targeted outreach recommended based on churn risk, recent support calls, and watch hours.",
+    "agent_talking_points": [
+      "Churn risk is 87.7% (alert threshold 20%); predicted next spend is INR 1279.26.",
+      "90-day support calls: 5; closure request logged: Yes.",
+      "Primary policy: POL-02-REPEAT-SUPPORT-CARE: Subscribers with 4+ support calls in 90 days or failed pre-cutoff recharges get billing clarity and help setting up UPI or Auto-Renew."
+    ],
+    "escalation_required": true
+  },
+  {
+    "subscriber_id": "TP00778",
+    "segment": 2,
+    "risk_tier": "HIGH",
+    "p_churn": 0.9168,
+    "expected_revenue_at_risk_inr": 1085.3,
+    "matched_policies": [
+      "POL-02-REPEAT-SUPPORT-CARE: Subscribers with 4+ support calls in 90 days or failed pre-cutoff recharges get billing clarity and help setting up UPI or Auto-Renew.",
+      "POL-04-COST-GUARDRAIL: Missed churn costs INR 1,200 vs. INR 300 false alarm; keep outreach focused on top revenue at risk to save effort and cost."
+    ],
+    "recommended_action": "Reach out to TP00778 (INR 1085.30 at risk): address support/closure needs and review plan P06 vs 34.4 weekly watch hrs. Note: Targeted outreach recommended based on churn risk, recent support calls, and watch hours.",
+    "agent_talking_points": [
+      "Churn risk is 91.7% (alert threshold 20%); predicted next spend is INR 1183.79.",
+      "90-day support calls: 6; closure request logged: No.",
+      "Primary policy: POL-02-REPEAT-SUPPORT-CARE: Subscribers with 4+ support calls in 90 days or failed pre-cutoff recharges get billing clarity and help setting up UPI or Auto-Renew."
+    ],
+    "escalation_required": true
+  },
+  {
+    "subscriber_id": "TP00463",
+    "segment": 2,
+    "risk_tier": "HIGH",
+    "p_churn": 0.8172,
+    "expected_revenue_at_risk_inr": 1070.43,
+    "matched_policies": [
+      "POL-02-REPEAT-SUPPORT-CARE: Subscribers with 4+ support calls in 90 days or failed pre-cutoff recharges get billing clarity and help setting up UPI or Auto-Renew.",
+      "POL-04-COST-GUARDRAIL: Missed churn costs INR 1,200 vs. INR 300 false alarm; keep outreach focused on top revenue at risk to save effort and cost."
+    ],
+    "recommended_action": "Reach out to TP00463 (INR 1070.43 at risk): address support/closure needs and review plan P06 vs 44.2 weekly watch hrs. Note: Targeted outreach recommended based on churn risk, recent support calls, and watch hours.",
+    "agent_talking_points": [
+      "Churn risk is 81.7% (alert threshold 20%); predicted next spend is INR 1309.79.",
+      "90-day support calls: 6; closure request logged: Yes.",
+      "Primary policy: POL-02-REPEAT-SUPPORT-CARE: Subscribers with 4+ support calls in 90 days or failed pre-cutoff recharges get billing clarity and help setting up UPI or Auto-Renew."
+    ],
+    "escalation_required": true
+  }
+]
